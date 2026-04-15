@@ -19,7 +19,7 @@ export const createTodo = async (req, res) => {
 };
 
 
-export const getALLTodos = async (req, res) => {
+export const getAllTodos = async (req, res) => {
     try {
         const todos = await Todo.find().sort({ createdAt: -1 });
         res.status(200).json({
