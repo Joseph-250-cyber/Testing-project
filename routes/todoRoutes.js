@@ -4,8 +4,8 @@ import {
     getTodoById,
     createTodo,
     updateTodo,
-    deleteTodo,
-    toggleTodoComplete
+    //deleteTodo,
+    //toggleTodoComplete
 } from '../controllers/todoController.js';
 
 const router = express.Router();
@@ -17,9 +17,9 @@ router.route('/')
 router.route('/:id')
     .get(getTodoById)
     .put(updateTodo)
-    .delete(deleteTodo);
+    //.delete(deleteTodo);
 
-router.route('/:id/toggle')
-    .patch(toggleTodoComplete);
+//router.route('/:id/toggle')
+    //.patch(toggleTodoComplete);
 
 export default router;
