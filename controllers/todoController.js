@@ -88,3 +88,52 @@ export const updateTodo = async (req, res) => {
         });
     }
 };
+
+export const deleteTodo = async (req, res) => {
+    try {
+        const todo = await Todo.findByIdAndDelete(req.params.id);
+
+        if (!todo) {
+            return res.status(404).json({
+                success: false,
+                error: 'Todo not found'
+            });
+        }
+
+        res.status(200).json({
+            success: true,
+            data: {}
+        });
+    } catch (error) {
+        res.status(500).json({
+            success: false,
+            error: error.message
+        });
+    }
+};
+
+export const toggleTodoComplete = async (req, res) => {
+    try {
+        const todo = await Todo.findById(req.params.id);
+
+        if (!todo) {
+            return res.status(404).json({
+                success: false,
+                error: 'Todo not found'
+            });
+        }
+
+        todo.completed = !todo.completed;
+        await todo.save();
+
+        res.status(200).json({
+            success: true,
+            data: todo
+        });
+    } catch (error) {
+        res.status(500).json({
+            success: false,
+            error: error.message
+        });
+    }
+};

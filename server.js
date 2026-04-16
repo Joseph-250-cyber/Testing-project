@@ -1,8 +1,10 @@
 import app from './app.js';
+import dotenv from 'dotenv';
 import connectDB from './config/database.js';
 
-const PORT = process.env.PORT || 3000;
+dotenv.config();
 
+const PORT = process.env.PORT || 3000;
 
 connectDB().then(() => {
     app.listen(PORT, () => {

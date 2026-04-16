@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "start": "node app.js",
+    "start": "node server.js",
     "test": "jest",
     "test:mocha": "mocha",
     "test:coverage": "nyc jest",
@@ -37,5 +37,16 @@
     "mongodb": "^7.1.1",
     "mongoose": "^9.4.1",
     "mongose": "^0.0.2-security"
-  }
+  },
+  "directories": {
+    "test": "tests"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Joseph-250-cyber/Testing-project.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Joseph-250-cyber/Testing-project/issues"
+  },
+  "homepage": "https://github.com/Joseph-250-cyber/Testing-project#readme"
 }
